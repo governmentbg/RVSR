@@ -1,0 +1,63 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.2.2'
+	id 'io.spring.dependency-management' version '1.1.4'
+	id 'checkstyle'
+
+}
+
+
+checkstyle {
+	toolVersion '10.3.2'
+	configFile rootProject.file('checkstyle.xml')
+}
+
+group = 'com.fsc'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-aop'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+	implementation 'org.springframework.retry:spring-retry'
+	implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+	implementation 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+	implementation 'io.jsonwebtoken:jjwt-impl:0.11.5'
+
+	runtimeOnly 'com.oracle.database.jdbc:ojdbc11'
+
+	implementation 'org.apache.commons:commons-collections4:4.5.0'
+
+	// job scheduling lock mechanism
+	implementation 'net.javacrumbs.shedlock:shedlock-spring:5.12.0'
+	implementation 'net.javacrumbs.shedlock:shedlock-provider-redis-spring:5.12.0'
+
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	// swagger implementation
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+
+	// Spring Cloud
+	implementation 'org.springframework.cloud:spring-cloud-starter-vault-config:4.1.2'
+
+	// logging
+	implementation 'org.springframework.boot:spring-boot-starter-logging'
+	implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
+
+	compileOnly 'org.projectlombok:lombok:1.18.22'
+	annotationProcessor 'org.projectlombok:lombok:1.18.22'
+
+	implementation 'org.mapstruct:mapstruct:1.5.1.Final'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.1.Final'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
